@@ -11,6 +11,12 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Make the plugin compatible with the Content Security Policy
 
+### Fixed
+
+- Faster dashboards and report pages: report configurations and rights are read once per page
+- Faster "Backlogs", "Computers by OS", "Tickets per service", "Ticket status by technician" and "Computers by entity" reports, with the same results
+- Fewer queries on every GLPI page and on the core statistics page
+
 ## [1.10.4] - 2026-11-04
 
 ### Fixed
