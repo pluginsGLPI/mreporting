@@ -1102,6 +1102,15 @@ class PluginMreportingHelpdeskplus extends PluginMreportingBaseclass
             }
         }
 
+        $datas['labels2'] = [$this->lcl_slaok => $this->lcl_slaok,
+            $this->lcl_slako                  => $this->lcl_slako,
+        ];
+
+        // No ticket with an SLA: an empty IN would throw
+        if (!$category && $categories === []) {
+            return $datas;
+        }
+
         $query = [
             'SELECT' => [
                 $this->criteria_select_sla,
@@ -1139,9 +1148,6 @@ class PluginMreportingHelpdeskplus extends PluginMreportingBaseclass
                                                    : $this->lcl_slako;
             $datas['datas'][$data['name']][$value] = $data['nb'];
         }
-        $datas['labels2'] = [$this->lcl_slaok => $this->lcl_slaok,
-            $this->lcl_slako                  => $this->lcl_slako,
-        ];
 
         if (isset($datas['datas'])) {
             foreach ($datas['datas'] as &$data) {
