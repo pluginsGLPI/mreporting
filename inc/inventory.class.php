@@ -117,6 +117,16 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         return [];
     }
 
+    /**
+     * Build a "COUNT(*) * 100 / (total subquery)" expression keeping the subquery parameters.
+     */
+    private static function getPercentExpression(array $subquery, string $alias): QueryExpression
+    {
+        $total = new QuerySubQuery($subquery, $alias);
+
+        return new QueryExpression('COUNT(*) * 100 / ' . $total, null, $total->getParams());
+    }
+
     /* ==== MANUFACTURERS REPORTS ==== */
     public function reportPieComputersByFabricant($config = [])
     {
@@ -164,7 +174,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         $query = [
             'SELECT' => [
                 Manufacturer::getTable() . '.name as Manufacturer',
-                new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Percent')),
+                self::getPercentExpression($subquery, 'Percent'),
             ],
             'COUNT' => 'Total',
             'FROM' => Computer::getTable(),
@@ -249,7 +259,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         $query = [
             'SELECT' => [
                 ComputerType::getTable() . '.name as Type',
-                new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Percent')),
+                self::getPercentExpression($subquery, 'Percent'),
             ],
             'COUNT' => 'Total',
             'FROM' => Computer::getTable(),
@@ -358,7 +368,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
             $query_union = [
                 'SELECT' => [
                     new QueryExpression($label),
-                    new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Percent')),
+                    self::getPercentExpression($subquery, 'Percent'),
                 ],
                 'COUNT' => 'Total',
                 'FROM' => Computer::getTable(),
@@ -460,7 +470,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
             $queries[] = [
                 'SELECT' => [
                     new QueryExpression("'$os'" . " AS OS"),
-                    new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Percent')),
+                    self::getPercentExpression($subquery, 'Percent'),
                 ],
                 'COUNT' => 'Total',
                 'FROM' => Computer::getTable(),
@@ -493,7 +503,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         $queries[] = [
             'SELECT' => [
                 new QueryExpression("'" . __s('Others') . "' AS OS"),
-                new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Percent')),
+                self::getPercentExpression($subquery, 'Percent'),
             ],
             'COUNT' => 'Total',
             'FROM' => Computer::getTable(),
@@ -995,7 +1005,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         $query = [
             'SELECT' => [
                 State::getTable() . '.name as status',
-                new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Percent')),
+                self::getPercentExpression($subquery, 'Percent'),
             ],
             'COUNT'   => 'Total',
             'FROM'    => Computer::getTable(),
@@ -1055,7 +1065,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         $query = [
             'SELECT' => [
                 State::getTable() . '.name as status',
-                new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Pourcentage')),
+                self::getPercentExpression($subquery, 'Pourcentage'),
             ],
             'COUNT'   => 'Total',
             'FROM'    => Printer::getTable(),
