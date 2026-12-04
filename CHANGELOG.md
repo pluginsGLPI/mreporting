@@ -11,6 +11,10 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 
 - Make the plugin compatible with the Content Security Policy
 
+### Fixed
+
+- Inventory percentage reports failing with an SQL placeholder count error
+
 ## [1.11.1] - 2026-11-04
 
 ### Added
