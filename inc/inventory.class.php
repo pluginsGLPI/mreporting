@@ -154,6 +154,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
             ],
             'WHERE' => array_merge(
                 [
+                    Computer::getTable() . '.is_deleted' => 0,
                     Computer::getTable() . '.is_template' => 0,
                     Computer::getTable() . '.entities_id' => PluginMreportingCommon::formatWhereEntitiesArray($this->where_entities),
                 ],
@@ -239,6 +240,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
             ],
             'WHERE' => array_merge(
                 [
+                    Computer::getTable() . '.is_deleted' => 0,
                     Computer::getTable() . '.is_template' => 0,
                     Computer::getTable() . '.entities_id' => PluginMreportingCommon::formatWhereEntitiesArray($this->where_entities),
                 ],
@@ -383,7 +385,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         }
 
         $query = new QueryUnion($queries);
-        $result = $DB->request($query);
+        $result = $DB->request(['FROM' => $query]);
 
         foreach ($result as $computer) {
             $percent = round(floatval($computer['Percent']), 2);
