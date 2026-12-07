@@ -14,6 +14,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 ### Fixed
 
 - Inventory percentage reports failing with an SQL placeholder count error
+- Fix the "Tickets per SLA ordered by categories" report failing when no ticket has an SLA
+- Fix a deprecation warning in the "Computer per age" report
+- Fix percentages of the "Computers per manufacturer" and "Computers per type" reports counting computers in the trash
 
 ## [1.11.1] - 2026-11-04
 
