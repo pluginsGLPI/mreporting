@@ -117,6 +117,16 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         return [];
     }
 
+    /**
+     * Build a "COUNT(*) * 100 / (total subquery)" expression keeping the subquery parameters.
+     */
+    private static function getPercentExpression(array $subquery, string $alias): QueryExpression
+    {
+        $total = new QuerySubQuery($subquery, $alias);
+
+        return new QueryExpression('COUNT(*) * 100 / ' . $total, null, $total->getParams());
+    }
+
     /* ==== MANUFACTURERS REPORTS ==== */
     public function reportPieComputersByFabricant($config = [])
     {
@@ -154,6 +164,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
             ],
             'WHERE' => array_merge(
                 [
+                    Computer::getTable() . '.is_deleted' => 0,
                     Computer::getTable() . '.is_template' => 0,
                     Computer::getTable() . '.entities_id' => PluginMreportingCommon::formatWhereEntitiesArray($this->where_entities),
                 ],
@@ -164,7 +175,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         $query = [
             'SELECT' => [
                 Manufacturer::getTable() . '.name as Manufacturer',
-                new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Percent')),
+                self::getPercentExpression($subquery, 'Percent'),
             ],
             'COUNT' => 'Total',
             'FROM' => Computer::getTable(),
@@ -239,6 +250,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
             ],
             'WHERE' => array_merge(
                 [
+                    Computer::getTable() . '.is_deleted' => 0,
                     Computer::getTable() . '.is_template' => 0,
                     Computer::getTable() . '.entities_id' => PluginMreportingCommon::formatWhereEntitiesArray($this->where_entities),
                 ],
@@ -249,7 +261,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         $query = [
             'SELECT' => [
                 ComputerType::getTable() . '.name as Type',
-                new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Percent')),
+                self::getPercentExpression($subquery, 'Percent'),
             ],
             'COUNT' => 'Total',
             'FROM' => Computer::getTable(),
@@ -358,7 +370,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
             $query_union = [
                 'SELECT' => [
                     new QueryExpression($label),
-                    new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Percent')),
+                    self::getPercentExpression($subquery, 'Percent'),
                 ],
                 'COUNT' => 'Total',
                 'FROM' => Computer::getTable(),
@@ -383,7 +395,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         }
 
         $query = new QueryUnion($queries);
-        $result = $DB->request($query);
+        $result = $DB->request(['FROM' => $query]);
 
         foreach ($result as $computer) {
             $percent = round(floatval($computer['Percent']), 2);
@@ -952,7 +964,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         $query = [
             'SELECT' => [
                 State::getTable() . '.name as status',
-                new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Percent')),
+                self::getPercentExpression($subquery, 'Percent'),
             ],
             'COUNT'   => 'Total',
             'FROM'    => Computer::getTable(),
@@ -1012,7 +1024,7 @@ class PluginMreportingInventory extends PluginMreportingBaseclass
         $query = [
             'SELECT' => [
                 State::getTable() . '.name as status',
-                new QueryExpression("COUNT(*) * 100 / " . new QuerySubQuery($subquery, 'Pourcentage')),
+                self::getPercentExpression($subquery, 'Pourcentage'),
             ],
             'COUNT'   => 'Total',
             'FROM'    => Printer::getTable(),
