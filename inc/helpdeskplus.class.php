@@ -330,7 +330,11 @@ class PluginMreportingHelpdeskplus extends PluginMreportingBaseclass
 
             // Period ends to display: every period holding the creation or the resolution of any ticket,
             // inside the selected interval. The bounds, one period wider than the interval, only let the index skip rows.
-            $low  = date('Y-m-d H:i:s', strtotime('-1 ' . $this->period_interval, $time1));
+            // '-1 MONTH' overflows from the 29th-31st (2025-03-31 gives 2025-03-03): start from the previous month instead.
+            $low_time = $this->period_interval === 'MONTH'
+                ? strtotime('first day of last month', $time1)
+                : strtotime('-1 ' . $this->period_interval, $time1);
+            $low  = date('Y-m-d H:i:s', $low_time);
             $high = date('Y-m-d 23:59:59', strtotime('+1 ' . $this->period_interval, $time2));
 
             $list_date = new QueryUnion([
