@@ -17,6 +17,9 @@ and this project adheres to [Semantic Versioning](http://semver.org/).
 - Fix the "Tickets per SLA ordered by categories" report failing when no ticket has an SLA
 - Fix a deprecation warning in the "Computer per age" report
 - Fix percentages of the "Computers per manufacturer" and "Computers per type" reports counting computers in the trash
+- Faster dashboards and report pages: report configurations and rights are read once per page
+- Faster "Backlogs", "Computers by OS", "Tickets per service", "Ticket status by technician" and "Computers by entity" reports, with the same results
+- Fewer queries on every GLPI page and on the core statistics page
 
 ## [1.11.1] - 2026-11-04
 
