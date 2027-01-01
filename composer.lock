@@ -4,20 +4,20 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "a07d7c5c7125b73d0c183d1d89115621",
+    "content-hash": "7a1601c9471f2dfd13332cc847798997",
     "packages": [
         {
             "name": "sboden/odtphp",
-            "version": "3.2.1",
+            "version": "4.0.2",
             "source": {
                 "type": "git",
                 "url": "https://github.com/sboden/odtphp.git",
-                "reference": "989e51fa6edaaf9010b27aa14c5556ca4f14f6f2"
+                "reference": "4386ea7a064b22d39d8ce288236cd2524a48d736"
             },
             "dist": {
                 "type": "zip",
-                "url": "https://api.github.com/repos/sboden/odtphp/zipball/989e51fa6edaaf9010b27aa14c5556ca4f14f6f2",
-                "reference": "989e51fa6edaaf9010b27aa14c5556ca4f14f6f2",
+                "url": "https://api.github.com/repos/sboden/odtphp/zipball/4386ea7a064b22d39d8ce288236cd2524a48d736",
+                "reference": "4386ea7a064b22d39d8ce288236cd2524a48d736",
                 "shasum": ""
             },
             "require": {
@@ -56,9 +56,9 @@
             ],
             "support": {
                 "issues": "https://github.com/sboden/odtphp/issues",
-                "source": "https://github.com/sboden/odtphp/tree/3.2.1"
+                "source": "https://github.com/sboden/odtphp/tree/4.0.2"
             },
-            "time": "2025-07-24T20:26:09+00:00"
+            "time": "2026-12-29T10:05:40+00:00"
         }
     ],
     "packages-dev": [],
